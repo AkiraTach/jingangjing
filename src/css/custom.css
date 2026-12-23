@@ -28,3 +28,35 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Chinese long-form reading: larger type, looser leading, capped line length. */
+.markdown {
+  font-size: 17.5px;
+  line-height: 1.85;
+  max-width: 720px;
+}
+
+.markdown p {
+  margin-bottom: 1.35em;
+}
+
+.markdown li {
+  line-height: 1.85;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  line-height: 1.4;
+}
+
+/* Scripture fragments sit in blockquotes: serif and a touch larger. */
+.markdown blockquote {
+  font-family: 'Noto Serif SC', 'Songti SC', STSong, SimSun, serif;
+  font-size: 1.06em;
+  line-height: 1.9;
+}
+
+.markdown blockquote p {
+  margin-bottom: 0.6em;
+}
