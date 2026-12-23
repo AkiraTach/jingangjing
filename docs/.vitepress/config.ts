@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/jingangjing/',
   lang: 'zh-CN',
   title: '金刚经',
-  description: '《金刚般若波罗蜜经》三十二分逐章读解：原文与完整说明',
+  description: '《金刚般若波罗蜜经》三十二分逐章读解：先原文、再逐句白话解析',
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
