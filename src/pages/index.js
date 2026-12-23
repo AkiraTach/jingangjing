@@ -17,6 +17,13 @@ export default function Home() {
       </header>
       <main className="container margin-vert--lg">
         <p>《金刚经》全名《金刚般若波罗蜜经》，是般若部经典中最广为流传的一部。经中由须菩提发问——发无上菩提心的人，心应安住何处、如何降伏其心——佛陀层层展开，破除我相、人相、众生相、寿者相，指出「凡所有相，皆是虚妄」「应无所住而生其心」。全经按梁昭明太子所分三十二分，一章一页：先是完整原文，然后按每个标点逐片解析。原文用大正藏第八册 No.235 鸠摩罗什译本，繁体字改成了简体字。</p>
+                <h2>全面掌握</h2>
+        <ul>
+          <li><Link to="/docs/next/guide/title-and-translations">经名释义与译本流传</Link></li>
+          <li><Link to="/docs/next/guide/structure">科判结构：全经怎么组织</Link></li>
+          <li><Link to="/docs/next/guide/concepts">核心概念总表</Link></li>
+          <li><Link to="/docs/next/guide/commentaries">历代注疏家</Link></li>
+        </ul>
         <h2>目录</h2>
         <ul>
           <li><Link to="/docs/chapters/01">第1分 法会因由分</Link></li>
