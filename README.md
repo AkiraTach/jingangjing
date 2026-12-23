@@ -1,9 +1,8 @@
 # 金刚经 · 三十二分逐章读解
 
-《金刚般若波罗蜜经》（姚秦鸠摩罗什译，大正藏 No.235）三十二分逐章页面：原文 + 白话解析 + 《素說金剛經》视频讲解要点。
+《金刚般若波罗蜜经》（姚秦鸠摩罗什译，大正藏 No.235）三十二分逐章页面：原文 + 完整说明。VitePress 站点，GitHub Actions 部署到 GitHub Pages。
 
-- 原文底本：大正藏第八册 No.235（CBETA 电子佛典），公版；三十二分目相传为梁昭明太子所加。
-- 讲解要点提炼自 YouTube 视频《素說金剛經》全本（Oi3YehPXJGM）的 Whisper 自动转录稿，校对了同音错字（如「般若」「法会因由分」），每章附视频时间戳。
-- 解析为本站原创白话。
+- 原文底本：大正藏第八册 No.235（CBETA 电子佛典），公版；三十二分目相传为梁昭明太子所加，简体呈现。
+- 说明为本站完整解析文字。
 
-构建：`python3 build.py`（无依赖，生成 index.html 与 chapter-01..32.html）。
+开发：`npm install && npm run docs:dev`；构建：`npm run docs:build`（base 为 `/jingangjing/`）。
