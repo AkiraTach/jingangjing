@@ -14,8 +14,8 @@
   --ifm-color-primary-lighter: #359962;
   --ifm-color-primary-lightest: #3cad6e;
   --ifm-code-font-size: 95%;
-  --ifm-code-padding-horizontal: 0.35rem;
-  --ifm-code-padding-vertical: 0.15rem;
+  --ifm-code-padding-horizontal: 0.15rem;
+  --ifm-code-padding-vertical: 0.05rem;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -60,4 +60,9 @@
 
 .markdown blockquote p {
   margin-bottom: 0.6em;
+}
+
+/* Proper-noun markers: breathing room outside, not inside. */
+.markdown code {
+  margin: 0 0.15em;
 }
