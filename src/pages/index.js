@@ -51,6 +51,10 @@ export default function Home() {
         </div>
       </header>
       <main className="container margin-vert--lg">
+        <p>
+          <Link to="/docs/next/tongsu">通俗版：三十二品故事</Link>
+          ——先用大白话把整部经当故事读一遍。
+        </p>
         <h2>金刚经三十二分大意</h2>
         <p>三十二分的分法，相传出自梁代昭明太子，大正藏本不分段。点分名，可以看那一分的原文和白话对照。</p>
         <div style={{overflowX: 'auto'}}>

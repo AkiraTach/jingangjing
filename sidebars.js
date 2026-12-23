@@ -2,6 +2,7 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   chapters: [
+    'tongsu',
     {
       type: 'category',
       label: '三十二分',
