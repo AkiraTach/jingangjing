@@ -2,6 +2,41 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 
+const chapters = [
+  ['第一分', '法会因由分', '佛乞食回来，吃过饭、洗好脚，铺好座位坐下。整部经从平常的一天开始'],
+  ['第二分', '善现启请分', '须菩提提问：发了成佛的心之后，这颗心怎么安住，妄念怎么降伏'],
+  ['第三分', '大乘正宗分', '佛回答：度尽一切众生，心里却不觉得有众生是我度的'],
+  ['第四分', '妙行无住分', '布施时不执著于相，福德像虚空一样，大到无法思量'],
+  ['第五分', '如理实见分', '从身体的形相见不到如来：「凡所有相，皆是虚妄」'],
+  ['第六分', '正信希有分', '后世也会有人真心相信这部经；佛法像渡河的竹筏，过了河就该放下'],
+  ['第七分', '无得无说分', '没有一个固定的法可以得到，也没有一个固定的法可以说'],
+  ['第八分', '依法出生分', '受持、解说哪怕四句偈，福德胜过装满三千大千世界的七宝布施'],
+  ['第九分', '一相无相分', '四种果位的圣者，都不会想「我证得了」'],
+  ['第十分', '庄严净土分', '「应无所住而生其心」就在这一分'],
+  ['第十一分', '无为福胜分', '恒河沙数世界的七宝布施，不如受持四句偈、为人解说'],
+  ['第十二分', '尊重正教分', '讲说、受持这部经的地方，就像有佛在'],
+  ['第十三分', '如法受持分', '佛为这部经定名《金刚般若波罗蜜》，教大家怎么奉持'],
+  ['第十四分', '离相寂灭分', '须菩提听懂了，感动落泪；佛说起过去世被歌利王割截身体，心里没有瞋恨'],
+  ['第十五分', '持经功德分', '书写、受持、读诵、为人解说这部经，功德不可思议'],
+  ['第十六分', '能净业障分', '受持这部经却被人看轻，经文说先世罪业因此消灭'],
+  ['第十七分', '究竟无我分', '须菩提把第二分的问题再问一次，佛从「无我」再说一遍'],
+  ['第十八分', '一体同观分', '佛有五眼，知道一切众生的心；过去心、现在心、未来心都不可得'],
+  ['第十九分', '法界通化分', '福德没有一个实体，所以才说福德多'],
+  ['第二十分', '离色离相分', '不从圆满的色身、具足的相好见如来'],
+  ['第二十一分', '非说所说分', '说法的人，没有一个固定的法可说'],
+  ['第二十二分', '无法可得分', '佛证得的觉悟里，没有一点点法可得'],
+  ['第二十三分', '净心行善分', '这个法平等，没有高下；用无我的心修一切善法'],
+  ['第二十四分', '福智无比分', '像须弥山那么多的七宝，也比不上受持四句偈、为人解说'],
+  ['第二十五分', '化无所化分', '如来不会想「我度了众生」'],
+  ['第二十六分', '法身非相分', '「若以色见我，以音声求我，是人行邪道，不能见如来」'],
+  ['第二十七分', '无断无灭分', '发了菩提心的人，也不会说一切都断灭、什么都没有'],
+  ['第二十八分', '不受不贪分', '菩萨做了福德，不贪着福德'],
+  ['第二十九分', '威仪寂静分', '如来没有从哪里来，也没有到哪里去'],
+  ['第三十分', '一合理相分', '把世界碎成微尘来看，「一个整体」也只是名称'],
+  ['第三十一分', '知见不生分', '我见、人见这些见解也只是名称；对一切法，不生起法相'],
+  ['第三十二分', '应化非真分', '为人解说这部经，不执著于相；最后一首偈：「一切有为法，如梦幻泡影」'],
+];
+
 export default function Home() {
   return (
     <Layout title="金刚经" description="《金刚般若波罗蜜经》三十二分逐章读解：先原文、再逐句白话解析">
@@ -16,48 +51,36 @@ export default function Home() {
         </div>
       </header>
       <main className="container margin-vert--lg">
-        <p>《金刚经》全名《金刚般若波罗蜜经》，是般若部经典中最广为流传的一部。经中由须菩提发问——发无上菩提心的人，心应安住何处、如何降伏其心——佛陀层层展开，破除我相、人相、众生相、寿者相，指出「凡所有相，皆是虚妄」「应无所住而生其心」。全经按梁昭明太子所分三十二分，一章一页：先是完整原文，然后按每个标点逐片解析。原文用大正藏第八册 No.235 鸠摩罗什译本，繁体字改成了简体字。</p>
-                <h2>全面掌握</h2>
+        <h2>金刚经三十二分大意</h2>
+        <p>三十二分的分法，相传出自梁代昭明太子，大正藏本不分段。点分名，可以看那一分的原文和白话对照。</p>
+        <div style={{overflowX: 'auto'}}>
+          <table>
+            <thead>
+              <tr>
+                <th>第几分</th>
+                <th>分名</th>
+                <th>一句话大意</th>
+              </tr>
+            </thead>
+            <tbody>
+              {chapters.map(([no, name, gist], i) => (
+                <tr key={no}>
+                  <td style={{whiteSpace: 'nowrap'}}>{no}</td>
+                  <td style={{whiteSpace: 'nowrap'}}>
+                    <Link to={`/docs/next/chapters/${String(i + 1).padStart(2, '0')}`}>{name}</Link>
+                  </td>
+                  <td>{gist}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h2>全面掌握</h2>
         <ul>
           <li><Link to="/docs/next/guide/title-and-translations">经名释义与译本流传</Link></li>
           <li><Link to="/docs/next/guide/structure">科判结构：全经怎么组织</Link></li>
           <li><Link to="/docs/next/guide/concepts">核心概念总表</Link></li>
           <li><Link to="/docs/next/guide/commentaries">历代注疏家</Link></li>
-        </ul>
-        <h2>目录</h2>
-        <ul>
-          <li><Link to="/docs/next/chapters/01">第1分 法会因由分 · 佛陀的一顿饭</Link></li>
-          <li><Link to="/docs/next/chapters/02">第2分 善现启请分 · 须菩提举手了</Link></li>
-          <li><Link to="/docs/next/chapters/03">第3分 大乘正宗分 · 度尽众生，却没度谁</Link></li>
-          <li><Link to="/docs/next/chapters/04">第4分 妙行无住分 · 做好事，别记账</Link></li>
-          <li><Link to="/docs/next/chapters/05">第5分 如理实见分 · 三十二相也骗人</Link></li>
-          <li><Link to="/docs/next/chapters/06">第6分 正信希有分 · 过了河，别扛着船走</Link></li>
-          <li><Link to="/docs/next/chapters/07">第7分 无得无说分 · 这里没有标准答案</Link></li>
-          <li><Link to="/docs/next/chapters/08">第8分 依法出生分 · 四句话赢过一座宝库</Link></li>
-          <li><Link to="/docs/next/chapters/09">第9分 一相无相分 · 拿了果位别挂胸前</Link></li>
-          <li><Link to="/docs/next/chapters/10">第10分 庄严净土分 · 装修净土，不用瓷砖</Link></li>
-          <li><Link to="/docs/next/chapters/11">第11分 无为福胜分 · 不算账的福，最大</Link></li>
-          <li><Link to="/docs/next/chapters/12">第12分 尊重正教分 · 经在哪儿，塔就在哪儿</Link></li>
-          <li><Link to="/docs/next/chapters/13">第13分 如法受持分 · 这本经叫什么名字</Link></li>
-          <li><Link to="/docs/next/chapters/14">第14分 离相寂灭分 · 须菩提听哭了</Link></li>
-          <li><Link to="/docs/next/chapters/15">第15分 持经功德分 · 一天舍身三回也比不上</Link></li>
-          <li><Link to="/docs/next/chapters/16">第16分 能净业障分 · 被人看扁，未必是坏事</Link></li>
-          <li><Link to="/docs/next/chapters/17">第17分 究竟无我分 · 老问题，再问一遍</Link></li>
-          <li><Link to="/docs/next/chapters/18">第18分 一体同观分 · 佛有五眼，心无处抓</Link></li>
-          <li><Link to="/docs/next/chapters/19">第19分 法界通化分 · 福气多，因为不当真</Link></li>
-          <li><Link to="/docs/next/chapters/20">第20分 离色离相分 · 完美相貌也不算数</Link></li>
-          <li><Link to="/docs/next/chapters/21">第21分 非说所说分 · 谁说我说过法？</Link></li>
-          <li><Link to="/docs/next/chapters/22">第22分 无法可得分 · 大彻大悟，两手空空</Link></li>
-          <li><Link to="/docs/next/chapters/23">第23分 净心行善分 · 心放平，好事照做</Link></li>
-          <li><Link to="/docs/next/chapters/24">第24分 福智无比分 · 金山堆成山，还是输了</Link></li>
-          <li><Link to="/docs/next/chapters/25">第25分 化无所化分 · 别说“是我救了你”</Link></li>
-          <li><Link to="/docs/next/chapters/26">第26分 法身非相分 · 看脸认佛，认错人了</Link></li>
-          <li><Link to="/docs/next/chapters/27">第27分 无断无灭分 · 讲空，也别空过头</Link></li>
-          <li><Link to="/docs/next/chapters/28">第28分 不受不贪分 · 功德到手，别往兜里揣</Link></li>
-          <li><Link to="/docs/next/chapters/29">第29分 威仪寂静分 · 那位不来也不去的人</Link></li>
-          <li><Link to="/docs/next/chapters/30">第30分 一合理相分 · 把世界磨成粉之后</Link></li>
-          <li><Link to="/docs/next/chapters/31">第31分 知见不生分 · 连“我懂了”也放下</Link></li>
-          <li><Link to="/docs/next/chapters/32">第32分 应化非真分 · 梦幻泡影，散会！</Link></li>
         </ul>
       </main>
     </Layout>
