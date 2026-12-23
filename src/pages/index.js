@@ -75,13 +75,6 @@ export default function Home() {
             </tbody>
           </table>
         </div>
-        <h2>全面掌握</h2>
-        <ul>
-          <li><Link to="/docs/next/guide/title-and-translations">经名释义与译本流传</Link></li>
-          <li><Link to="/docs/next/guide/structure">科判结构：全经怎么组织</Link></li>
-          <li><Link to="/docs/next/guide/concepts">核心概念总表</Link></li>
-          <li><Link to="/docs/next/guide/commentaries">历代注疏家</Link></li>
-        </ul>
       </main>
     </Layout>
   );
