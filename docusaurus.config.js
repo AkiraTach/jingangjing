@@ -25,7 +25,7 @@ const config = {
           sidebarPath: './sidebars.js',
           lastVersion: '1.0',
           versions: {
-            current: {label: '最新', path: 'next'},
+            current: {label: '最新', path: 'next', banner: 'none'},
             '1.0': {label: 'v1.0', path: ''},
           },
         },
