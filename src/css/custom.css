@@ -31,11 +31,10 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-/* Chinese long-form reading: larger type, looser leading, capped line length. */
+/* Chinese long-form reading: larger type, looser leading. */
 .markdown {
   font-size: 17.5px;
   line-height: 1.85;
-  max-width: 720px;
 }
 
 .markdown p {
