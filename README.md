@@ -1,8 +1,20 @@
-# 金刚经 · 三十二分逐章读解
+# 金刚经
 
-《金刚般若波罗蜜经》（姚秦鸠摩罗什译，大正藏 No.235）三十二分逐章页面：原文 + 完整说明。VitePress 站点，GitHub Actions 部署到 GitHub Pages。
+《金刚般若波罗蜜经》三十二分：先原文，再逐句白话解析。原文用大正藏第八册 No.235 鸠摩罗什译本，繁体字改成了简体字。
 
-- 原文底本：大正藏第八册 No.235（CBETA 电子佛典），公版；三十二分目相传为梁昭明太子所加，简体呈现。
-- 说明为本站完整解析文字。
+在线阅读：https://akiratach.github.io/jingangjing/
 
-开发：`npm install && npm run docs:dev`；构建：`npm run docs:build`（base 为 `/jingangjing/`）。
+本站用 [Docusaurus](https://docusaurus.io/) 构建，带版本功能：已发布版本在 `versioned_docs/`，站内导航栏可切换。改内容改 `docs/`（最新未发布），确认后再用 `npm run docusaurus docs:version <版本号>` 切新版本。VitePress 旧版存档在标签 `v1.0-vitepress`。
+
+## 本地运行
+
+```bash
+npm ci
+npm run start
+```
+
+## 构建
+
+```bash
+npm run build
+```
