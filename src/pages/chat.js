@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import Layout from '@theme/Layout';
 import {chapters} from '../data/chat';
 import styles from './chat.module.css';
@@ -6,49 +6,220 @@ import styles from './chat.module.css';
 const MODES = [
   ['both', '双显'],
   ['original', '只原文'],
-  ['translation', '只白话'],
+  ['translation', '只解说'],
 ];
+// Avoid React's SSR warning; on the server this is just useEffect.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+const MODE_KEY = 'jingangjing-chat-mode';
+const CHAPTER_KEY = 'jingangjing-chat-chapter';
 
-function Bubble({message, mode}) {
-  const {speaker, original, translation} = message;
-  if (speaker === 'narrator' && original.length < 10) {
-    return <div className={styles.narratorShort}>{original}</div>;
+function storageGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
   }
-  if (speaker === 'narrator') {
-    return (
-      <div className={styles.narrator}>
-        {mode !== 'translation' && <p className={styles.original}>{original}</p>}
-        {mode !== 'original' && <p className={styles.translation}>{translation}</p>}
-      </div>
-    );
+}
+function storageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // private mode etc.: reading position just won't persist
   }
-  const isBuddha = speaker === 'buddha';
+}
+
+function hashChapterId() {
+  const m = window.location.hash.match(/^#chapter-(\d+)$/);
+  if (!m) return null;
+  const id = Number(m[1]);
+  return chapters.some((c) => c.id === id) ? id : null;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+// Text blocks shared by bubbles and narrator cards. In translation-only
+// mode a missing translation falls back to the original.
+function MessageText({message, mode}) {
+  const {original, translation} = message;
+  const showOriginal = mode !== 'translation' || !translation;
+  const showTranslation = mode !== 'original' && Boolean(translation);
   return (
-    <div className={`${styles.row} ${isBuddha ? styles.left : styles.right}`}>
-      <div className={styles.avatar}>{isBuddha ? '佛' : '须'}</div>
-      <div className={styles.bubbleWrap}>
-        <div className={styles.name}>{isBuddha ? '佛陀' : '须菩提'}</div>
-        <div className={`${styles.bubble} ${isBuddha ? styles.buddha : styles.subhuti}`}>
-          {mode !== 'translation' && <p className={styles.original}>{original}</p>}
-          {mode === 'both' && <hr className={styles.divider} />}
-          {mode !== 'original' && <p className={styles.translation}>{translation}</p>}
+    <>
+      {showOriginal && <p className={styles.original}>{original}</p>}
+      {showOriginal && showTranslation && <hr className={styles.divider} />}
+      {showTranslation && <p className={styles.translation}>{translation}</p>}
+    </>
+  );
+}
+
+function Bubble({message, mode, msgId, groupStart}) {
+  const {speaker, scene} = message;
+  return (
+    <div
+      data-msg-id={msgId}
+      className={`${styles.msg} ${groupStart ? styles.msgStart : styles.msgCont}`}>
+      {scene && <p className={styles.scene}>{scene}</p>}
+      {speaker === 'narrator' ? (
+        <div className={styles.narrator}>
+          <MessageText message={message} mode={mode} />
         </div>
-      </div>
+      ) : (
+        <div
+          className={`${styles.row} ${speaker === 'buddha' ? styles.left : styles.right} ${
+            groupStart ? '' : styles.rowCont
+          }`}>
+          {groupStart ? (
+            <div className={styles.avatar} aria-hidden="true">
+              {speaker === 'buddha' ? '佛' : '须'}
+            </div>
+          ) : (
+            <div className={styles.avatarSpacer} aria-hidden="true" />
+          )}
+          <div className={styles.bubbleWrap}>
+            {groupStart && (
+              <div className={styles.name}>{speaker === 'buddha' ? '佛陀' : '须菩提'}</div>
+            )}
+            <div
+              className={`${styles.bubble} ${
+                speaker === 'buddha' ? styles.buddha : styles.subhuti
+              }`}>
+              <MessageText message={message} mode={mode} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 export default function ChatPage() {
   const [mode, setMode] = useState('both');
-  const [current, setCurrent] = useState(chapters[0].title);
+  const [currentId, setCurrentId] = useState(chapters[0].id);
   const [tocOpen, setTocOpen] = useState(false);
+  const [resumeId, setResumeId] = useState(null);
+  const mainRef = useRef(null);
   const sectionRefs = useRef({});
+  const headingRefs = useRef({});
+  const tocButtonRef = useRef(null);
+  const interactedRef = useRef(false);
+  const pendingAnchorRef = useRef(null);
+  const pendingHashRef = useRef(null);
 
+  const currentIndex = Math.max(
+    0,
+    chapters.findIndex((c) => c.id === currentId),
+  );
+  const current = chapters[currentIndex];
+
+  const scrollToChapter = (id, behavior) => {
+    const el = sectionRefs.current[id];
+    if (!el) return;
+    el.scrollIntoView({behavior, block: 'start'});
+    setCurrentId(id);
+  };
+
+  const jump = (id, {focus = true} = {}) => {
+    const el = sectionRefs.current[id];
+    if (!el) return;
+    interactedRef.current = true;
+    const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
+    const behavior = far || prefersReducedMotion() ? 'instant' : 'smooth';
+    window.history.pushState(null, '', `#chapter-${id}`);
+    scrollToChapter(id, behavior);
+    setTocOpen(false);
+    setResumeId(null);
+    if (focus) headingRefs.current[id]?.focus({preventScroll: true});
+  };
+
+  // Record the first message still visible below the sticky bars, so a
+  // mode switch can put it back at the same viewport offset.
+  const captureAnchor = () => {
+    const root = mainRef.current;
+    if (!root) return;
+    const threshold = window.innerHeight * 0.25;
+    for (const el of root.querySelectorAll('[data-msg-id]')) {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > threshold) {
+        pendingAnchorRef.current = {id: el.dataset.msgId, top: rect.top};
+        return;
+      }
+    }
+    pendingAnchorRef.current = null;
+  };
+
+  const switchMode = (next) => {
+    if (next === mode) return;
+    captureAnchor();
+    storageSet(MODE_KEY, next);
+    setMode(next);
+  };
+
+  useIsoLayoutEffect(() => {
+    if (pendingHashRef.current != null) {
+      const id = pendingHashRef.current;
+      pendingHashRef.current = null;
+      pendingAnchorRef.current = null;
+      scrollToChapter(id, 'instant');
+      return;
+    }
+    const anchor = pendingAnchorRef.current;
+    if (!anchor || !mainRef.current) return;
+    pendingAnchorRef.current = null;
+    const el = mainRef.current.querySelector(`[data-msg-id="${anchor.id}"]`);
+    if (el) window.scrollBy(0, el.getBoundingClientRect().top - anchor.top);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode]);
+
+  // Restore saved mode / resume position, honour a #chapter-N deep link.
+  useEffect(() => {
+    const hashId = hashChapterId();
+    const savedMode = storageGet(MODE_KEY);
+    if (hashId != null) {
+      pendingHashRef.current = hashId;
+      interactedRef.current = true;
+      storageSet(CHAPTER_KEY, String(hashId));
+    } else {
+      const saved = Number(storageGet(CHAPTER_KEY));
+      if (chapters.some((c) => c.id === saved)) setResumeId(saved);
+    }
+    if (savedMode && MODES.some(([v]) => v === savedMode) && savedMode !== 'both') {
+      if (hashId == null) captureAnchor();
+      setMode(savedMode); // layout effect then applies hash / anchor
+    } else if (hashId != null) {
+      pendingHashRef.current = null;
+      scrollToChapter(hashId, 'instant');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Back/forward: undo or redo a jump.
+  useEffect(() => {
+    const onPop = () => {
+      const id = hashChapterId();
+      interactedRef.current = true;
+      if (id != null) scrollToChapter(id, 'instant');
+      else {
+        window.scrollTo(0, 0);
+        setCurrentId(chapters[0].id);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onPop);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Track which chapter is in view for the toolbar / TOC highlight.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setCurrent(e.target.dataset.title);
+          if (e.isIntersecting) setCurrentId(Number(e.target.dataset.chapterId));
         });
       },
       {rootMargin: '-40% 0px -55% 0px'},
@@ -57,54 +228,155 @@ export default function ChatPage() {
     return () => observer.disconnect();
   }, []);
 
-  const jump = (id) => {
-    const el = sectionRefs.current[id];
-    if (!el) return;
-    const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
-    el.scrollIntoView({behavior: far ? 'instant' : 'smooth', block: 'start'});
-    setCurrent(chapters.find((c) => c.id === id).title);
-    setTocOpen(false);
-  };
+  // Persist the reading position, but only once the reader has actually
+  // moved (otherwise landing on chapter 1 would erase the resume point).
+  useEffect(() => {
+    const mark = () => {
+      interactedRef.current = true;
+    };
+    window.addEventListener('wheel', mark, {passive: true});
+    window.addEventListener('touchmove', mark, {passive: true});
+    window.addEventListener('keydown', mark);
+    return () => {
+      window.removeEventListener('wheel', mark);
+      window.removeEventListener('touchmove', mark);
+      window.removeEventListener('keydown', mark);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (interactedRef.current) storageSet(CHAPTER_KEY, String(currentId));
+  }, [currentId]);
+
+  // Esc closes the TOC drawer and returns focus to its button.
+  useEffect(() => {
+    if (!tocOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setTocOpen(false);
+        tocButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tocOpen]);
+
+  const resumeChapter = chapters.find((c) => c.id === resumeId);
 
   return (
-    <Layout title="金刚经对话版" description="佛陀与须菩提的对话，原文加白话">
-      <div className={styles.toolbar}>
-        <span className={styles.current}>{current}</span>
-        <span className={styles.modes}>
-          {MODES.map(([value, label]) => (
-            <button
-              key={value}
-              className={mode === value ? styles.modeActive : styles.mode}
-              onClick={() => setMode(value)}>
-              {label}
-            </button>
-          ))}
-        </span>
-      </div>
-      <main className={styles.main}>
-        <div className={styles.toc}>
-          <button className={styles.tocToggle} onClick={() => setTocOpen(!tocOpen)}>
-            目录 · 三十二分 {tocOpen ? '▴' : '▾'}
+    <Layout title="金刚经对话版" description="佛陀与须菩提的对话，原文加解说">
+      <div className={styles.toolbarWrap}>
+        <div className={styles.toolbar}>
+          <button
+            ref={tocButtonRef}
+            type="button"
+            className={styles.tocButton}
+            aria-expanded={tocOpen}
+            aria-controls="chat-toc"
+            onClick={() => setTocOpen(!tocOpen)}>
+            目录 {tocOpen ? '▴' : '▾'}
           </button>
-          {tocOpen && (
-            <div className={styles.tocGrid}>
-              {chapters.map((c) => (
-                <button key={c.id} className={styles.chip} onClick={() => jump(c.id)}>
-                  {c.title}
-                </button>
-              ))}
-            </div>
-          )}
+          <span className={styles.current}>{current.title}</span>
+          <span
+            className={styles.progress}
+            aria-label={`第 ${currentIndex + 1} 分，共 ${chapters.length} 分`}>
+            {currentIndex + 1}/{chapters.length}分
+          </span>
+          <span className={styles.modes} role="group" aria-label="显示模式">
+            {MODES.map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                className={mode === value ? styles.modeActive : styles.mode}
+                aria-pressed={mode === value}
+                onClick={() => switchMode(value)}>
+                {label}
+              </button>
+            ))}
+          </span>
         </div>
+        {tocOpen && (
+          <>
+            <button
+              type="button"
+              className={styles.backdrop}
+              aria-label="关闭目录"
+              onClick={() => setTocOpen(false)}
+            />
+            <nav id="chat-toc" className={styles.drawer} aria-label="三十二分目录">
+              <div className={styles.tocGrid}>
+                {chapters.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={c.id === currentId ? styles.chipActive : styles.chip}
+                    aria-current={c.id === currentId ? 'true' : undefined}
+                    onClick={() => jump(c.id)}>
+                    {c.title}
+                  </button>
+                ))}
+              </div>
+            </nav>
+          </>
+        )}
+      </div>
+      <main className={styles.main} ref={mainRef}>
+        <header className={styles.intro}>
+          <h1 className={styles.h1}>金刚经对话版</h1>
+          <p className={styles.introLead}>
+            佛陀与须菩提一问一答，按聊天的方式读完整部经。
+          </p>
+          <details className={styles.introDetails}>
+            <summary>关于文本与解说</summary>
+            <ul>
+              <li>原文依《大正藏》第八册 No.235 鸠摩罗什译本，由繁体转简体。</li>
+              <li>流通本有三处多「是名……」一句，本站从大正藏，不取流通本的增句。</li>
+              <li>三十二分分目为后世科判，非经文原有。</li>
+              <li>解说是白话讲解，含增译，并非逐句直译。</li>
+              <li>
+                双显适合对照着读；只原文适合诵读或已熟悉经文的人；只解说适合初读先通大意。
+              </li>
+            </ul>
+          </details>
+        </header>
+        {resumeChapter && (
+          <div className={styles.resume}>
+            <button
+              type="button"
+              className={styles.resumeButton}
+              onClick={() => jump(resumeChapter.id)}>
+              继续读{resumeChapter.title}
+            </button>
+            <button
+              type="button"
+              className={styles.resumeClose}
+              aria-label="关闭续读提示"
+              onClick={() => setResumeId(null)}>
+              ✕
+            </button>
+          </div>
+        )}
         {chapters.map((chapter) => (
           <section
             key={chapter.id}
-            data-title={chapter.title}
+            id={`chapter-${chapter.id}`}
+            data-chapter-id={chapter.id}
             ref={(el) => (sectionRefs.current[chapter.id] = el)}
             className={styles.section}>
-            <div className={styles.chapterTag}>{chapter.title}</div>
+            <h2
+              ref={(el) => (headingRefs.current[chapter.id] = el)}
+              tabIndex={-1}
+              className={styles.chapterTitle}>
+              {chapter.title}
+            </h2>
             {chapter.messages.map((m, i) => (
-              <Bubble key={i} message={m} mode={mode} />
+              <Bubble
+                key={i}
+                message={m}
+                mode={mode}
+                msgId={`${chapter.id}-${i}`}
+                groupStart={i === 0 || chapter.messages[i - 1].speaker !== m.speaker}
+              />
             ))}
           </section>
         ))}
