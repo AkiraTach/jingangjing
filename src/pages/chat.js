@@ -104,6 +104,7 @@ export default function ChatPage() {
   const sectionRefs = useRef({});
   const headingRefs = useRef({});
   const tocButtonRef = useRef(null);
+  const drawerRef = useRef(null);
   const toolbarWrapRef = useRef(null);
   const interactedRef = useRef(false);
   const pendingAnchorRef = useRef(null);
@@ -270,13 +271,35 @@ export default function ChatPage() {
     if (interactedRef.current) storageSet(CHAPTER_KEY, String(currentId));
   }, [currentId]);
 
-  // Esc closes the TOC drawer and returns focus to its button.
+  const closeToc = ({refocus = true} = {}) => {
+    setTocOpen(false);
+    if (refocus) tocButtonRef.current?.focus();
+  };
+
+  // Drawer focus management: opening moves focus to the current chapter
+  // chip, Tab cycles within button + chips, Esc closes and refocuses.
   useEffect(() => {
     if (!tocOpen) return undefined;
+    const drawer = drawerRef.current;
+    const chips = drawer ? [...drawer.querySelectorAll('button')] : [];
+    (chips.find((c) => c.getAttribute('aria-current') === 'true') ?? chips[0])?.focus();
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setTocOpen(false);
         tocButtonRef.current?.focus();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusables = [tocButtonRef.current, ...chips].filter(Boolean);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -322,10 +345,11 @@ export default function ChatPage() {
             <button
               type="button"
               className={styles.backdrop}
-              aria-label="关闭目录"
-              onClick={() => setTocOpen(false)}
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={() => closeToc()}
             />
-            <nav id="chat-toc" className={styles.drawer} aria-label="三十二分目录">
+            <nav id="chat-toc" ref={drawerRef} className={styles.drawer} aria-label="三十二分目录">
               <div className={styles.tocGrid}>
                 {chapters.map((c) => (
                   <button
