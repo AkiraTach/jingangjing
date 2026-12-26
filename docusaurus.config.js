@@ -53,7 +53,7 @@ const config = {
       },
       footer: {
         style: 'dark',
-        copyright: '《金刚般若波罗蜜经》姚秦鸠摩罗什译 · 原文与白话解析',
+        copyright: '《金刚般若波罗蜜经》姚秦鸠摩罗什译 · 原文与白话解说',
       },
       prism: {
         theme: prismThemes.github,
