@@ -290,7 +290,10 @@ export default function ChatPage() {
         return;
       }
       if (e.key !== 'Tab') return;
-      const focusables = [tocButtonRef.current, ...chips].filter(Boolean);
+      // DOM order: 目录 button, mode buttons, then drawer chips.
+      const focusables = toolbarWrapRef.current
+        ? [...toolbarWrapRef.current.querySelectorAll('button:not([aria-hidden="true"])')]
+        : [];
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
