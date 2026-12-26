@@ -255,6 +255,15 @@
 .section > .msg:first-of-type {
   margin-top: 0;
 }
+.msg:has(> .scene),
+.msg:has(> .note) {
+  margin-top: 1.15rem;
+}
+.section > .msg:first-of-type:has(> .scene),
+.section > .msg:first-of-type:has(> .note) {
+  margin-top: 0;
+}
+/* Original-text transition phrase: centered, serif like the scripture. */
 .scene {
   display: flex;
   align-items: center;
@@ -262,8 +271,21 @@
   margin: 0 auto 0.9rem;
   max-width: 88%;
   text-align: center;
-  font-size: 0.88rem;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', SimSun, serif;
+  font-size: 0.92rem;
   color: var(--ifm-color-emphasis-700);
+}
+/* Editorial hint (not scripture): dashed pill, no rules, sans. */
+.note {
+  width: fit-content;
+  max-width: 88%;
+  margin: 0 auto 0.9rem;
+  padding: 0.15rem 0.8rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-600);
 }
 .scene::before,
 .scene::after {
@@ -394,7 +416,8 @@
     max-width: min(84%, calc(100% - 3rem));
   }
   .narrator,
-  .scene {
+  .scene,
+  .note {
     max-width: 94%;
   }
   .toolbar {
