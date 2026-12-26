@@ -39,12 +39,12 @@ const chapters = [
 
 export default function Home() {
   return (
-    <Layout title="金刚经" description="《金刚般若波罗蜜经》三十二分逐章读解：先原文、再白话解说与逐句解析">
+    <Layout title="金刚经" description="《金刚般若波罗蜜经》三十二分逐章读解：先原文、再解说与逐句解析">
       <header className="hero hero--primary">
         <div className="container">
           <h1 className="hero__title">金刚经</h1>
           <p className="hero__subtitle">三十二分逐章读解</p>
-          <p>《金刚般若波罗蜜经》姚秦鸠摩罗什译 · 原文与白话解说</p>
+          <p>《金刚般若波罗蜜经》姚秦鸠摩罗什译 · 原文与解说</p>
           <Link className="button button--secondary button--lg" to="/docs/next/chapters/01">
             从第1分读起
           </Link>

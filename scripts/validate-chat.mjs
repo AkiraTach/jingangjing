@@ -2,9 +2,9 @@
 //
 // Checks: 32 chapters in id order with matching titles, legal speakers,
 // non-empty original/translation, no replacement char / known typo /
-// removed variant readings, per-message quote balance, docs 原文/白话解说
+// removed variant readings, per-message quote balance, docs 原文/解说
 // sections present, chat-original coverage of the docs 原文 section, and
-// chat-解说 purity against the docs 白话解说 section (every chat 解说
+// chat-解说 purity against the docs 解说 section (every chat 解说
 // character must appear, in order, in docs; docs additionally carries
 // guide prefixes like 佛说：‘…’ that chat strips, so docs coverage is
 // only floored, not exact).
@@ -111,13 +111,13 @@ for (let id = 1; id <= 32; id++) {
   const parts = md.split(/^##\s+(.+)$/m);
   for (let k = 1; k < parts.length; k += 2) sections[parts[k].trim()] = parts[k + 1] ?? '';
   const original = sections['原文'];
-  const vernacular = sections['白话解说'];
+  const vernacular = sections['解说'];
   if (original === undefined) err(`第${id}分 docs 缺「## 原文」段`);
   else if (!original.replace(/>/g, '').trim()) {
     err(`第${id}分 docs「## 原文」段为空`);
   } else if (!/^>/m.test(original)) err(`第${id}分 docs「## 原文」段无 blockquote（> 行）`);
-  if (vernacular === undefined) err(`第${id}分 docs 缺「## 白话解说」段`);
-  else if (!vernacular.trim()) err(`第${id}分 docs「## 白话解说」段为空`);
+  if (vernacular === undefined) err(`第${id}分 docs 缺「## 解说」段`);
+  else if (!vernacular.trim()) err(`第${id}分 docs「## 解说」段为空`);
   const originalText = (original ?? '').replace(/^> ?/gm, '');
   if (originalText.trim()) checkBadText(`第${id}分 docs 原文段`, originalText, id);
   docs.set(id, { title, originalText, vernacularText: vernacular ?? '' });
@@ -204,7 +204,7 @@ chapters.forEach((chapter, idx) => {
       translationPurity = chatT.length ? lt.length / chatT.length : 0;
       if (translationPurity < 1) {
         err(
-          `第${id}分 解说与 docs 不一致：chat 解说有 ${(chatT.length - lt.length)} 字不在 docs 白话解说中` +
+          `第${id}分 解说与 docs 不一致：chat 解说有 ${(chatT.length - lt.length)} 字不在 docs 解说中` +
           `（chat 独有：${lt.unmatchedA.join('').slice(0, 60)}）`,
         );
       }
