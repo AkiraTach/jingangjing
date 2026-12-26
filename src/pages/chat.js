@@ -103,6 +103,7 @@ export default function ChatPage() {
   const sectionRefs = useRef({});
   const headingRefs = useRef({});
   const tocButtonRef = useRef(null);
+  const toolbarWrapRef = useRef(null);
   const interactedRef = useRef(false);
   const pendingAnchorRef = useRef(null);
   const pendingHashRef = useRef(null);
@@ -171,6 +172,26 @@ export default function ChatPage() {
     if (el) window.scrollBy(0, el.getBoundingClientRect().top - anchor.top);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
+
+  // Publish the sticky toolbar's real height so chapter scroll-margin
+  // clears navbar + toolbar at any width / font size (two-row on small
+  // screens, taller when the reader zooms text).
+  useEffect(() => {
+    const el = toolbarWrapRef.current;
+    if (!el) return undefined;
+    const set = () =>
+      document.documentElement.style.setProperty(
+        '--chat-toolbar-h',
+        `${el.offsetHeight}px`,
+      );
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      document.documentElement.style.removeProperty('--chat-toolbar-h');
+    };
+  }, []);
 
   // Restore saved mode / resume position, honour a #chapter-N deep link.
   useEffect(() => {
@@ -265,7 +286,7 @@ export default function ChatPage() {
 
   return (
     <Layout title="金刚经对话版" description="佛陀与须菩提的对话，原文加解说">
-      <div className={styles.toolbarWrap}>
+      <div className={styles.toolbarWrap} ref={toolbarWrapRef}>
         <div className={styles.toolbar}>
           <button
             ref={tocButtonRef}

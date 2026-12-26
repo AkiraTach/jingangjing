@@ -3,6 +3,7 @@
   position: sticky;
   top: var(--ifm-navbar-height);
   z-index: 20;
+  background: var(--ifm-background-surface-color);
 }
 .toolbar {
   position: relative;
@@ -12,7 +13,7 @@
   align-items: center;
   gap: 0.4rem 0.5rem;
   padding: 0.4rem 0.75rem;
-  background: var(--ifm-navbar-background-color, var(--ifm-background-surface-color));
+  background: var(--ifm-background-surface-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 .tocButton {
@@ -101,7 +102,7 @@
   max-height: 70dvh;
   overflow-y: auto;
   padding: 0.85rem 1rem 1rem;
-  background: var(--ifm-navbar-background-color, var(--ifm-background-surface-color));
+  background: var(--ifm-background-surface-color);
   border-bottom: 1px solid var(--ifm-color-emphasis-300);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
 }
@@ -224,15 +225,10 @@
 
 /* Chapters and messages */
 .section {
-  /* navbar + two-row toolbar */
-  scroll-margin-top: calc(var(--ifm-navbar-height) + 7.5rem);
+  /* navbar + measured toolbar height (set from chat.js; fallback covers
+     the two-row small-screen toolbar) + breathing room */
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--chat-toolbar-h, 7.5rem) + 0.75rem);
   margin-bottom: 3rem;
-}
-@media (min-width: 720px) {
-  .section {
-    /* toolbar fits on one row */
-    scroll-margin-top: calc(var(--ifm-navbar-height) + 4.25rem);
-  }
 }
 .chapterTitle {
   width: fit-content;
