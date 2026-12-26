@@ -11,6 +11,9 @@ const MODES = [
 
 function Bubble({message, mode}) {
   const {speaker, original, translation} = message;
+  if (speaker === 'narrator' && original.length < 10) {
+    return <div className={styles.narratorShort}>{original}</div>;
+  }
   if (speaker === 'narrator') {
     return (
       <div className={styles.narrator}>
@@ -38,6 +41,7 @@ function Bubble({message, mode}) {
 export default function ChatPage() {
   const [mode, setMode] = useState('both');
   const [current, setCurrent] = useState(chapters[0].title);
+  const [tocOpen, setTocOpen] = useState(false);
   const sectionRefs = useRef({});
 
   useEffect(() => {
@@ -54,7 +58,12 @@ export default function ChatPage() {
   }, []);
 
   const jump = (id) => {
-    sectionRefs.current[id]?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    const el = sectionRefs.current[id];
+    if (!el) return;
+    const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 3;
+    el.scrollIntoView({behavior: far ? 'instant' : 'smooth', block: 'start'});
+    setCurrent(chapters.find((c) => c.id === id).title);
+    setTocOpen(false);
   };
 
   return (
@@ -73,12 +82,19 @@ export default function ChatPage() {
         </span>
       </div>
       <main className={styles.main}>
-        <div className={styles.chips}>
-          {chapters.map((c) => (
-            <button key={c.id} className={styles.chip} onClick={() => jump(c.id)}>
-              第{c.id}分
-            </button>
-          ))}
+        <div className={styles.toc}>
+          <button className={styles.tocToggle} onClick={() => setTocOpen(!tocOpen)}>
+            目录 · 三十二分 {tocOpen ? '▴' : '▾'}
+          </button>
+          {tocOpen && (
+            <div className={styles.tocGrid}>
+              {chapters.map((c) => (
+                <button key={c.id} className={styles.chip} onClick={() => jump(c.id)}>
+                  {c.title}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         {chapters.map((chapter) => (
           <section
@@ -92,7 +108,7 @@ export default function ChatPage() {
             ))}
           </section>
         ))}
-        <p className={styles.footer}>前五分 · 后续二十七分续做中</p>
+        <p className={styles.footer}>三十二分 · 完</p>
       </main>
     </Layout>
   );

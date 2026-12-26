@@ -38,12 +38,25 @@
   margin: 0 auto;
   padding: 1rem 1rem 3rem;
 }
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: center;
+.toc {
+  text-align: center;
   margin-bottom: 1.5rem;
+}
+.tocToggle {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.tocGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  text-align: left;
 }
 .chip {
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -121,10 +134,12 @@
   border-top-right-radius: 0.2rem;
 }
 .original {
+  white-space: pre-line;
   margin: 0;
   font-size: 1.02rem;
 }
 .translation {
+  white-space: pre-line;
   margin: 0;
   font-size: 0.94rem;
   opacity: 0.88;
@@ -141,7 +156,7 @@
   border-radius: 0.9rem;
   background: var(--ifm-color-emphasis-100);
   color: var(--ifm-color-emphasis-800);
-  text-align: center;
+  text-align: left;
   line-height: 1.75;
 }
 .narrator .divider {
@@ -159,4 +174,11 @@
   .main {
     padding: 0.75rem 0.6rem 2.5rem;
   }
+}
+
+.narratorShort {
+  text-align: center;
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.9rem;
+  margin: 0 auto 1.1rem;
 }
