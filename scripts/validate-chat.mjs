@@ -3,7 +3,11 @@
 // Checks: 32 chapters in id order with matching titles, legal speakers,
 // non-empty original/translation, no replacement char / known typo /
 // removed variant readings, per-message quote balance, docs 原文/白话解说
-// sections present, and chat-original coverage of the docs 原文 section.
+// sections present, chat-original coverage of the docs 原文 section, and
+// chat-解说 purity against the docs 白话解说 section (every chat 解说
+// character must appear, in order, in docs; docs additionally carries
+// guide prefixes like 佛说：‘…’ that chat strips, so docs coverage is
+// only floored, not exact).
 //
 // Coverage: both sides are normalized to letters/numbers only (whitespace,
 // punctuation and quotes dropped), then coverage = LCS(chat, docs) / |docs|.
@@ -23,7 +27,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COVERAGE_MIN = 0.85;
+const COVERAGE_MIN = 0.99; // scene + originals now concatenate to full text
+const TRANSLATION_COVERAGE_MIN = 0.7; // docs 解说 guide prefixes are stripped in chat
 const SPEAKERS = new Set(['buddha', 'subhuti', 'narrator']);
 const BAD_PATTERNS = ['\uFFFD', '须菩提f'];
 const VARIANT_PATTERNS = ['实无不来', '是名般若波罗蜜', '是名忍辱波罗蜜', '是名凡夫'];
@@ -115,7 +120,7 @@ for (let id = 1; id <= 32; id++) {
   else if (!vernacular.trim()) err(`第${id}分 docs「## 白话解说」段为空`);
   const originalText = (original ?? '').replace(/^> ?/gm, '');
   if (originalText.trim()) checkBadText(`第${id}分 docs 原文段`, originalText, id);
-  docs.set(id, { title, originalText });
+  docs.set(id, { title, originalText, vernacularText: vernacular ?? '' });
 }
 
 // --- Load chat data -------------------------------------------------------
@@ -172,9 +177,12 @@ chapters.forEach((chapter, idx) => {
       const qp = quoteProblem(v);
       if (qp) err(`${where} ${field} 引号不平衡：${qp}（${v.slice(0, 30)}…）`);
     }
-    if (m?.scene !== undefined) {
-      if (typeof m.scene !== 'string' || !m.scene.trim()) err(`${where} scene 存在但为空或非字符串`);
-      else checkBadText(`${where} scene`, m.scene, id);
+    for (const field of ['scene', 'note']) {
+      if (m?.[field] !== undefined) {
+        if (typeof m[field] !== 'string' || !m[field].trim()) {
+          err(`${where} ${field} 存在但为空或非字符串`);
+        } else checkBadText(`${where} ${field}`, m[field], id);
+      }
     }
   });
 
@@ -186,7 +194,25 @@ chapters.forEach((chapter, idx) => {
     const { length, unmatchedB } = lcs(chatChars, docChars);
     const coverage = docChars.length ? length / docChars.length : 0;
     const purity = chatChars.length ? length / chatChars.length : 0;
-    rows.push({ id, messages: messages.length, doc: docChars.length, chat: chatChars.length, coverage, purity });
+    let translationCoverage = null;
+    let translationPurity = null;
+    if (doc?.vernacularText.trim()) {
+      const docT = normalize(doc.vernacularText);
+      const chatT = normalize(messages.map((m) => (typeof m?.translation === 'string' ? m.translation : '')).join(''));
+      const lt = lcs(chatT, docT);
+      translationCoverage = docT.length ? lt.length / docT.length : 0;
+      translationPurity = chatT.length ? lt.length / chatT.length : 0;
+      if (translationPurity < 1) {
+        err(
+          `第${id}分 解说与 docs 不一致：chat 解说有 ${(chatT.length - lt.length)} 字不在 docs 白话解说中` +
+          `（chat 独有：${lt.unmatchedA.join('').slice(0, 60)}）`,
+        );
+      }
+      if (translationCoverage < TRANSLATION_COVERAGE_MIN) {
+        err(`第${id}分 解说覆盖率 ${(translationCoverage * 100).toFixed(1)}% < ${TRANSLATION_COVERAGE_MIN * 100}%`);
+      }
+    }
+    rows.push({ id, messages: messages.length, doc: docChars.length, chat: chatChars.length, coverage, purity, translationCoverage, translationPurity });
     if (coverage < COVERAGE_MIN) {
       const missing = unmatchedB.join('').slice(0, 60);
       err(
@@ -198,11 +224,13 @@ chapters.forEach((chapter, idx) => {
 });
 
 // --- Report -----------------------------------------------------------------
-console.log('章  条数  docs字数  chat字数  覆盖率   纯度');
+console.log('章  条数  docs字数  chat字数  原文覆盖  原文纯度  解说覆盖  解说纯度');
 for (const r of rows) {
   console.log(
     `${String(r.id).padStart(2)}  ${String(r.messages).padStart(4)}  ${String(r.doc).padStart(8)}  ` +
-    `${String(r.chat).padStart(8)}  ${(r.coverage * 100).toFixed(1).padStart(5)}%  ${(r.purity * 100).toFixed(1).padStart(5)}%`,
+    `${String(r.chat).padStart(8)}  ${(r.coverage * 100).toFixed(1).padStart(6)}%  ${(r.purity * 100).toFixed(1).padStart(6)}%  ` +
+    `${r.translationCoverage == null ? '     -' : (r.translationCoverage * 100).toFixed(1).padStart(6) + '%'}  ` +
+    `${r.translationPurity == null ? '     -' : (r.translationPurity * 100).toFixed(1).padStart(6) + '%'} `,
   );
 }
 if (errors.length) {
@@ -212,5 +240,5 @@ if (errors.length) {
 }
 const minCoverage = Math.min(...rows.map((r) => r.coverage));
 console.log(
-  `\n✓ 校验通过：32 章、${messageCount} 条消息，原文覆盖率最低 ${(minCoverage * 100).toFixed(1)}%（阈值 ${COVERAGE_MIN * 100}%）`,
+  `\n✓ 校验通过：32 章、${messageCount} 条消息，原文覆盖率最低 ${(minCoverage * 100).toFixed(1)}%（阈值 ${COVERAGE_MIN * 100}%），解说与 docs 逐字对应`,
 );
