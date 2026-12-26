@@ -47,6 +47,7 @@ const config = {
         title: '金刚经',
         items: [
           {type: 'docSidebar', sidebarId: 'chapters', position: 'left', label: '三十二分'},
+          {to: '/chat', label: '对话版', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right'},
         ],
       },
