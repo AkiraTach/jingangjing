@@ -55,15 +55,19 @@ function MessageText({message, mode}) {
 }
 
 function Bubble({message, mode, msgId, groupStart}) {
-  const {speaker, scene, note} = message;
+  const {speaker, note} = message;
+  // Short narration (transition phrases like 佛告须菩提：) gets a compact
+  // strip; same centered card and background, sized to its content.
+  const compact =
+    speaker === 'narrator' &&
+    message.original.length + message.translation.length <= 26;
   return (
     <div
       data-msg-id={msgId}
       className={`${styles.msg} ${groupStart ? styles.msgStart : styles.msgCont}`}>
-      {scene && <p className={styles.scene}>{scene}</p>}
       {note && <p className={styles.note}>{note}</p>}
       {speaker === 'narrator' ? (
-        <div className={styles.narrator}>
+        <div className={`${styles.narrator} ${compact ? styles.narratorCompact : ''}`}>
           <MessageText message={message} mode={mode} />
         </div>
       ) : (

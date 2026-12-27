@@ -1,7 +1,7 @@
 // Dialogue data for the chat view. speaker: 'buddha' | 'subhuti' | 'narrator'
-// scene: original-text transition phrase (佛告须菩提 / 须菩提白佛言 / …),
-// shown centered outside the bubble; scene + originals concatenate to the
-// full chapter text. note: editorial hint (not scripture), styled apart.
+// Narration (including transition phrases like 佛告须菩提 / 须菩提白佛言)
+// is a narrator entry: centered card, original + 解说, same as any other
+// narration. note: editorial hint (not scripture), styled apart.
 // original/translation from docs/chapters (current/next); outer quotes are
 // stripped at the data layer so each bubble holds only the quoted words.
 // Long speeches are split at sentence boundaries so each bubble's 解说
@@ -29,8 +29,12 @@ export const chapters = [
     "title": "第二分 善现启请分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "时，长老须菩提在大众中即从座起，偏袒右肩，右膝著地，合掌恭敬而白佛言：",
+        "translation": "这个时候，众弟子中德高年长的须菩提，在大众中从自己的座位上站了起来。他露出右肩，右膝跪地，两手合掌，很敬重地对如来佛行了一个礼，赞叹地说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "时，长老须菩提在大众中即从座起，偏袒右肩，右膝著地，合掌恭敬而白佛言",
         "original": "希有世尊！如来善护念诸菩萨，善付嘱诸菩萨。",
         "translation": "希有的世尊，您对于未成佛的菩萨弟子，善尽保护怜念他们的善心；又善于付嘱诸菩萨。"
       },
@@ -40,8 +44,12 @@ export const chapters = [
         "translation": "世尊！还有那些善男信女，若是发了无上正等正觉的菩提心时，要怎样才能使这个菩提心常住不退呢？如果他们起了妄念的时候，又要怎样去降伏他的妄心呢？"
       },
       {
+        "speaker": "narrator",
+        "original": "佛言：",
+        "translation": "佛回答说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛言",
         "original": "善哉，善哉！须菩提！如汝所说：『如来善护念诸菩萨，善付嘱诸菩萨。』",
         "translation": "问得好！问得好啊！照你所说的，知道我善尽保护怜念未成佛的菩萨弟子，也善于付嘱诸菩萨。"
       },
@@ -62,8 +70,12 @@ export const chapters = [
     "title": "第三分 大乘正宗分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "诸菩萨摩诃萨应如是降伏其心：所有一切众生之类，若卵生、若胎生、若湿生、若化生，",
         "translation": "诸菩萨摩诃萨应当这样降伏其心：所有一切众生之类，若卵生、若胎生、若湿生、若化生，"
       },
@@ -140,8 +152,12 @@ export const chapters = [
         "translation": "不也，世尊！不可以用身相得见如来。为什么呢？如来所说的身相，即非身相。"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "凡所有相，皆是虚妄；若见诸相非相，则见如来。",
         "translation": "一切形相都是虚妄不实的；若能见到种种相并非实相，就见到如来。"
       }
@@ -152,14 +168,22 @@ export const chapters = [
     "title": "第六分 正信希有分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "须菩提白佛言：",
+        "translation": "须菩提向如来佛禀告说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提白佛言",
         "original": "世尊！颇有众生，得闻如是言说章句，生实信不？",
         "translation": "世尊！您所说的不住相布施，以及所谓见诸相非相即见如来，这种无相真空的妙理，一般众生听了能了解相信吗？"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "如来佛听了就告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "莫作是说。如来灭后后五百岁，",
         "translation": "你不能这样说。我说的法，虽是深妙，难道都没有相信的人吗？不但现在有人相信，将来也是会有的。"
       },
@@ -225,8 +249,12 @@ export const chapters = [
         "translation": "须菩提！你认为我已得无上正等正觉的菩提吗？你认为我有说一定之法吗？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "如我解佛所说义，无有定法名阿耨多罗三藐三菩提，亦无有定法如来可说。",
         "translation": "依我理解佛所说的意思，并没有一个固定的法，名叫阿耨多罗三藐三菩提；也没有一个固定的法，是如来可以说的。"
       },
@@ -252,8 +280,12 @@ export const chapters = [
         "translation": "须菩提！如果有人以充满三千大千世界的七宝来行布施，你认为这个人所得的福德难道不多吗？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "甚多，世尊！何以故？是福德即非福德性，是故如来说福德多。",
         "translation": "世尊！当然是很多。为什么呢？因为这种福德，是有相的布施，毕竟还是无福德性。然以人世报施的福德而言，所以您说这个人所得的福德多。"
       },
@@ -279,8 +311,12 @@ export const chapters = [
         "translation": "须菩提！你认为须陀洹会不会起这样的念头：「我证得须陀洹果了」？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "不也，世尊！何以故？须陀洹名为入流，而无所入，不入色、声、香、味、触、法，是名须陀洹。",
         "translation": "世尊！不会。初得圣果的人，不会起这样的思念。为什么呢？因为须陀洹的意思虽称为入流却无所入，因其不入色、声、香、味、触、法，所以才称为须陀洹。"
       },
@@ -290,8 +326,12 @@ export const chapters = [
         "translation": "须菩提！你认为斯陀含会不会起这样的念头：「我证得斯陀含果了」？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "不也，世尊！何以故？斯陀含名一往来，而实无往来，是名斯陀含。",
         "translation": "不也，世尊！为什么呢？斯陀含名为一往来——还要再来欲界一次——而实际上并没有往来，所以叫斯陀含。"
       },
@@ -301,8 +341,12 @@ export const chapters = [
         "translation": "须菩提！你认为阿那含会不会起这样的念头：「我证得阿那含果了」？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "不也，世尊！何以故？阿那含名为不来，而实无来，是故名阿那含。",
         "translation": "不也，世尊！为什么呢？阿那含名为不来，而实无来，所以叫阿那含。"
       },
@@ -312,8 +356,12 @@ export const chapters = [
         "translation": "须菩提！你认为阿罗汉会不会起这样的念头：「我证得阿罗汉道了」？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "不也，世尊！",
         "translation": "世尊！不会。修行第四圣果的人，不会起这样的思念。"
       },
@@ -344,8 +392,12 @@ export const chapters = [
     "title": "第十分 庄严净土分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "于意云何？如来昔在然灯佛所，于法有所得不？",
         "translation": "须菩提！你认为以前我在与然灯佛会晤时，从他那儿有没有得法呢？"
       },
@@ -375,8 +427,12 @@ export const chapters = [
         "translation": "须菩提！譬如有人，其身如须弥山王，你认为他的身形是否很大？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "甚大，世尊！何以故？佛说非身，是名大身。",
         "translation": "非常大，世尊！为什么呢？佛所说的非身，并不是一个实在的身体，只是名叫大身——身体再大也是因缘假合、没有自性，所以不能当作实有的大身。"
       }
@@ -392,8 +448,12 @@ export const chapters = [
         "translation": "须菩提！恒河里所有的沙，若有和沙数一样多的恒河，你认为这些恒河的沙多不多？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "甚多，世尊！但诸恒河尚多无数，何况其沙。",
         "translation": "非常多，世尊！单是这些恒河就多得无数，何况它们的沙。"
       },
@@ -403,14 +463,22 @@ export const chapters = [
         "translation": "须菩提！我实在告诉你，若有善男子、善女人，用七宝装满数量如恒河沙数的三千大千世界来布施，他所得的福德多不多？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "甚多，世尊！",
         "translation": "当然很多。世尊！"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "若善男子、善女人于此经中，乃至受持四句偈等，为他人说，而此福德胜前福德。",
         "translation": "若善男子、善女人于此经中乃至受持四句偈等，为他人说，这福德胜过前面的福德。"
       }
@@ -437,14 +505,22 @@ export const chapters = [
     "title": "第十三分 如法受持分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "尔时，须菩提白佛言：",
+        "translation": "那个时候，须菩提对佛禀白说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "尔时，须菩提白佛言",
         "original": "世尊！当何名此经？我等云何奉持？",
         "translation": "世尊！此经应该取一个什么名字？我们应该怎样受持奉行此经呢？"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "是经名为『金刚般若波罗蜜』。以是名字，汝当奉持。所以者何？须菩提！佛说般若波罗蜜，则非般若波罗蜜。",
         "translation": "这部经名为《金刚般若波罗蜜》，你应当以这个名字奉持。为什么呢？须菩提！佛所说的般若波罗蜜，并不是般若波罗蜜。"
       },
@@ -454,8 +530,12 @@ export const chapters = [
         "translation": "须菩提！你认为我对此有所说法吗？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提白佛言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提白佛言",
         "original": "世尊！如来无所说。",
         "translation": "世尊！般若是在于自性自悟，既无可名之名，我师父就无所说。"
       },
@@ -465,8 +545,12 @@ export const chapters = [
         "translation": "须菩提！你认为三千大千世界里所有的微尘多不多？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "甚多，世尊！",
         "translation": "甚多。世尊！"
       },
@@ -513,12 +597,11 @@ export const chapters = [
     "messages": [
       {
         "speaker": "narrator",
-        "original": "尔时，须菩提闻说是经，深解义趣，涕泪悲泣，",
-        "translation": "那时，须菩提听如来佛说到这里，心中已经深悟佛理旨趣，颇为感动的流下泪来。"
+        "original": "尔时，须菩提闻说是经，深解义趣，涕泪悲泣，而白佛言：",
+        "translation": "那时，须菩提听如来佛说到这里，心中已经深悟佛理旨趣，颇为感动的流下泪来。不禁向如来佛赞叹了一声："
       },
       {
         "speaker": "subhuti",
-        "scene": "而白佛言",
         "original": "希有世尊！佛说如是甚深经典，我从昔来所得慧眼，未曾得闻如是之经。",
         "translation": "希有的世尊！您所说这个深奥的经典，即使在从前，我虽具有慧眼，也能一闻千悟，却是未曾听得如此深奥的经。"
       },
@@ -553,8 +636,12 @@ export const chapters = [
         "translation": "就因为他已经了悟我相即是非相，人相、众生相、寿者相也是非相，所以能够离一切相，其心灭寂，就可以称之为佛。"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "如是，如是！若复有人得闻是经，不惊、不怖、不畏，当知是人甚为希有。",
         "translation": "对的！你这样说是对的。当知后世如果有人，听到般若之妙法而不惊骇、不恐怖、不畏惧，这种人实在是很少有的。"
       },
@@ -737,15 +824,23 @@ export const chapters = [
     "title": "第十七分 究竟无我分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "尔时，须菩提白佛言：",
+        "translation": "那时，须菩提白佛言："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "尔时，须菩提白佛言",
         "note": "须菩提把第二分的问题再问一次",
         "original": "世尊！善男子、善女人发阿耨多罗三藐三菩提心，云何应住？云何降伏其心？",
         "translation": "世尊！善男子、善女人发阿耨多罗三藐三菩提心，应当怎样安住？怎样降伏其心？"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "善男子、善女人发阿耨多罗三藐三菩提者，当生如是心：『我应灭度一切众生。灭度一切众生已，而无有一众生实灭度者。』",
         "translation": "善男子、善女人发阿耨多罗三藐三菩提心者，应当生起这样的心：我应灭度一切众生；灭度一切众生已，却没有一个众生是实在被灭度的。"
       },
@@ -770,8 +865,12 @@ export const chapters = [
         "translation": "没有。世尊！没有法可得菩提心，因为菩提心完全是自性自悟，虽在然灯佛所，也是无法可得菩提心法。"
       },
       {
+        "speaker": "narrator",
+        "original": "佛言：",
+        "translation": "佛说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛言",
         "original": "如是，如是！须菩提！实无有法，如来得阿耨多罗三藐三菩提。",
         "translation": "是的。须菩提！诚如你所说的，实在无法可得无上正等正觉的菩提心。"
       },
@@ -806,8 +905,12 @@ export const chapters = [
         "translation": "须菩提！譬如有个人的身体高而且大，真的是大身吗？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "世尊！如来说人身长、大，则为非大身，是名大身。",
         "translation": "您所说的大身，是有生有灭的，仍是有限量的，如何能称之为大身？不过假藉一个名，称之为大身而已。"
       },
@@ -913,8 +1016,12 @@ export const chapters = [
         "translation": "非常多。世尊！"
       },
       {
+        "speaker": "narrator",
+        "original": "佛告须菩提：",
+        "translation": "佛告诉须菩提说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛告须菩提",
         "original": "尔所国土中，所有众生若干种心，如来悉知。",
         "translation": "在那么多国土中，所有众生的种种心，如来全都知道。"
       },
@@ -1002,14 +1109,22 @@ export const chapters = [
         "translation": "此乃假藉一个名，称之为说法而已，实际上我并没有说法。"
       },
       {
+        "speaker": "narrator",
+        "original": "尔时，慧命须菩提白佛言：",
+        "translation": "那时，须菩提向如来佛禀白说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "尔时，慧命须菩提白佛言",
         "original": "世尊！颇有众生于未来世，闻说是法生信心不？",
         "translation": "世尊！恐怕未来世的诸众生，听到这个无法之法，无说之说，不能完全了解，不知能否生信心。"
       },
       {
+        "speaker": "narrator",
+        "original": "佛言：",
+        "translation": "佛回答说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛言",
         "original": "须菩提！彼非众生，非不众生。",
         "translation": "须菩提！众生本来各具有佛性，所以说他们非众生，但他们尚未解脱妄心，所以也不是非众生。"
       },
@@ -1025,8 +1140,12 @@ export const chapters = [
     "title": "第二十二分 无法可得分",
     "messages": [
       {
+        "speaker": "narrator",
+        "original": "须菩提白佛言：",
+        "translation": "须菩提向如来佛禀问说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提白佛言",
         "original": "世尊！佛得阿耨多罗三藐三菩提，为无所得耶？",
         "translation": "世尊！您得正等正觉菩提心，真是得无所得吗？"
       },
@@ -1120,27 +1239,43 @@ export const chapters = [
         "translation": "须菩提！你认为可以凭三十二相观见如来吗？"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提言：",
+        "translation": "须菩提回答说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提言",
         "original": "如是，如是！以三十二相观如来。",
         "translation": "是的！可以凭三十二相观见如来。"
       },
       {
+        "speaker": "narrator",
+        "original": "佛言：",
+        "translation": "佛说："
+      },
+      {
         "speaker": "buddha",
-        "scene": "佛言",
         "original": "须菩提！若以三十二相观如来者，转轮圣王则是如来。",
         "translation": "须菩提！若凭三十二相观见如来，转轮圣王就是如来。"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提白佛言：",
+        "translation": "须菩提闻言立即禀白佛说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提白佛言",
         "note": "须菩提改口",
         "original": "世尊！如我解佛所说义，不应以三十二相观如来。",
         "translation": "世尊！我理解佛所说的意思，不应凭三十二相观见如来。"
       },
       {
+        "speaker": "narrator",
+        "original": "尔时，世尊而说偈言：",
+        "translation": "这时，世尊而说偈言："
+      },
+      {
         "speaker": "buddha",
-        "scene": "尔时，世尊而说偈言",
         "original": "若以色见我，\n以音声求我，\n是人行邪道，\n不能见如来。",
         "translation": "如果以色相见我，\n以音声求我，\n这样的人行的是邪道，\n不能见如来。"
       }
@@ -1192,8 +1327,12 @@ export const chapters = [
         "translation": "为什么呢？须菩提！因为这些菩萨有离相之因，在布施时，就有不受福德的果，因其不受福德的缘故，则所得的福德就无限量了。"
       },
       {
+        "speaker": "narrator",
+        "original": "须菩提白佛言：",
+        "translation": "须菩提于是问说："
+      },
+      {
         "speaker": "subhuti",
-        "scene": "须菩提白佛言",
         "original": "世尊！云何菩萨不受福德？",
         "translation": "世尊！菩萨为什么不受福德呢？"
       },

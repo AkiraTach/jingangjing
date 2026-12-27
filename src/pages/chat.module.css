@@ -255,25 +255,11 @@
 .section > .msg:first-of-type {
   margin-top: 0;
 }
-.msg:has(> .scene),
 .msg:has(> .note) {
   margin-top: 1.15rem;
 }
-.section > .msg:first-of-type:has(> .scene),
 .section > .msg:first-of-type:has(> .note) {
   margin-top: 0;
-}
-/* Original-text transition phrase: centered, serif like the scripture. */
-.scene {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin: 0 auto 0.9rem;
-  max-width: 88%;
-  text-align: center;
-  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', SimSun, serif;
-  font-size: 0.92rem;
-  color: var(--ifm-color-emphasis-700);
 }
 /* Editorial hint (not scripture): dashed pill, no rules, sans. */
 .note {
@@ -286,12 +272,6 @@
   text-align: center;
   font-size: 0.82rem;
   color: var(--ifm-color-emphasis-600);
-}
-.scene::before,
-.scene::after {
-  content: '';
-  flex: 1 1 auto;
-  border-top: 1px solid var(--ifm-color-emphasis-300);
 }
 .row {
   display: flex;
@@ -403,6 +383,16 @@
   color: var(--ifm-font-color-base);
   line-height: 1.75;
 }
+/* Short narration strip: same card, fit-content and centered text. */
+.narratorCompact {
+  width: fit-content;
+  max-width: 88%;
+  padding: 0.45rem 1rem;
+  text-align: center;
+}
+.narratorCompact .divider {
+  margin: 0.3rem 0;
+}
 .footer {
   text-align: center;
   color: var(--ifm-color-emphasis-600);
@@ -416,7 +406,6 @@
     max-width: min(84%, calc(100% - 3rem));
   }
   .narrator,
-  .scene,
   .note {
     max-width: 94%;
   }
