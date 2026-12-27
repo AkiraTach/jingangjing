@@ -29,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const COVERAGE_MIN = 0.99; // scene + originals now concatenate to full text
 const TRANSLATION_COVERAGE_MIN = 0.7; // docs 解说 guide prefixes are stripped in chat
+const TRANSLATION_MAX = 80; // per-bubble 解说 cap (Space-version granularity)
 const SPEAKERS = new Set(['buddha', 'subhuti', 'narrator']);
 const BAD_PATTERNS = ['\uFFFD', '须菩提f'];
 const VARIANT_PATTERNS = ['实无不来', '是名般若波罗蜜', '是名忍辱波罗蜜', '是名凡夫'];
@@ -174,6 +175,9 @@ chapters.forEach((chapter, idx) => {
         continue;
       }
       checkBadText(`${where} ${field}`, v, id);
+      if (field === 'translation' && v.length > TRANSLATION_MAX) {
+        err(`${where} 解说 ${v.length} 字 > ${TRANSLATION_MAX} 字上限，请拆分气泡`);
+      }
       const qp = quoteProblem(v);
       if (qp) err(`${where} ${field} 引号不平衡：${qp}（${v.slice(0, 30)}…）`);
     }
