@@ -4,6 +4,7 @@
 // narration. note: editorial hint (not scripture), styled apart.
 // original/translation from docs/chapters (current/next); outer quotes are
 // stripped at the data layer so each bubble holds only the quoted words.
+// verse: true marks a gatha (偈), rendered centered line by line.
 // Long speeches are split at sentence boundaries so each bubble's 解说
 // stays within ~80 chars (Space-version granularity); parts concatenate
 // back to the docs text verbatim.
@@ -1276,6 +1277,7 @@ export const chapters = [
       },
       {
         "speaker": "buddha",
+        "verse": true,
         "original": "若以色见我，\n以音声求我，\n是人行邪道，\n不能见如来。",
         "translation": "如果以色相见我，\n以音声求我，\n这样的人行的是邪道，\n不能见如来。"
       }
@@ -1452,6 +1454,7 @@ export const chapters = [
       },
       {
         "speaker": "buddha",
+        "verse": true,
         "original": "一切有为法，\n如梦、幻、泡、影，\n如露亦如电，\n应作如是观。",
         "translation": "一切因缘造作的法，\n都像梦境、幻象、泡沫、影子，\n像露水、像闪电一样短暂不实，\n应当这样看待它们。"
       },

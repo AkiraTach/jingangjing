@@ -182,6 +182,12 @@ chapters.forEach((chapter, idx) => {
     if (m?.scene !== undefined) {
       err(`${where} 含已废弃的 scene 字段：过渡句应为旁白条目（原文+解说）`);
     }
+    if (m?.verse !== undefined) {
+      if (m.verse !== true) err(`${where} verse 存在但不是 true`);
+      else if (!String(m?.original ?? '').includes('\n')) {
+        err(`${where} verse 偈语原文未分行（缺换行）`);
+      }
+    }
     if (m?.note !== undefined) {
       if (typeof m.note !== 'string' || !m.note.trim()) {
         err(`${where} note 存在但为空或非字符串`);

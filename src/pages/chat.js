@@ -42,14 +42,17 @@ function prefersReducedMotion() {
 // Text blocks shared by bubbles and narrator cards. In translation-only
 // mode a missing translation falls back to the original.
 function MessageText({message, mode}) {
-  const {original, translation} = message;
+  const {original, translation, verse} = message;
   const showOriginal = mode !== 'translation' || !translation;
   const showTranslation = mode !== 'original' && Boolean(translation);
+  const verseClass = verse ? ` ${styles.verse}` : '';
   return (
     <>
-      {showOriginal && <p className={styles.original}>{original}</p>}
+      {showOriginal && <p className={`${styles.original}${verseClass}`}>{original}</p>}
       {showOriginal && showTranslation && <hr className={styles.divider} />}
-      {showTranslation && <p className={styles.translation}>{translation}</p>}
+      {showTranslation && (
+        <p className={`${styles.translation}${verseClass}`}>{translation}</p>
+      )}
     </>
   );
 }
