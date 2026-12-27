@@ -11,12 +11,10 @@
 //
 // Coverage: both sides are normalized to letters/numbers only (whitespace,
 // punctuation and quotes dropped), then coverage = LCS(chat, docs) / |docs|.
-// scene is prepended to each message's original, so guide phrases moved to
-// scene still count; guide phrases dropped entirely lower coverage. With all
-// guide phrases (佛告须菩提： etc.) dropped, the worst chapter still covers
-// ~89%, so the 85% floor leaves headroom for that while catching a lost
-// sentence in most chapters. Purity = LCS / |chat| is reported for
-// diagnosis only (a paraphrased scene lowers it legitimately).
+// Guide phrases (佛告须菩提： etc.) are narrator entries with their own
+// original + 解说, so originals alone concatenate to the full chapter text
+// and coverage is expected at 100%. The legacy scene field (transition
+// phrase shown without 解说) is rejected outright.
 //
 // Variant readings are checked in chat data and the docs 原文 section only;
 // mentions in 逐句解析 (discussing the circulating edition) are allowed.
@@ -27,7 +25,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COVERAGE_MIN = 0.99; // scene + originals now concatenate to full text
+const COVERAGE_MIN = 0.99; // originals concatenate to full text
 const TRANSLATION_COVERAGE_MIN = 0.7; // docs 解说 guide prefixes are stripped in chat
 const TRANSLATION_MAX = 80; // per-bubble 解说 cap (Space-version granularity)
 const SPEAKERS = new Set(['buddha', 'subhuti', 'narrator']);
@@ -181,19 +179,20 @@ chapters.forEach((chapter, idx) => {
       const qp = quoteProblem(v);
       if (qp) err(`${where} ${field} 引号不平衡：${qp}（${v.slice(0, 30)}…）`);
     }
-    for (const field of ['scene', 'note']) {
-      if (m?.[field] !== undefined) {
-        if (typeof m[field] !== 'string' || !m[field].trim()) {
-          err(`${where} ${field} 存在但为空或非字符串`);
-        } else checkBadText(`${where} ${field}`, m[field], id);
-      }
+    if (m?.scene !== undefined) {
+      err(`${where} 含已废弃的 scene 字段：过渡句应为旁白条目（原文+解说）`);
+    }
+    if (m?.note !== undefined) {
+      if (typeof m.note !== 'string' || !m.note.trim()) {
+        err(`${where} note 存在但为空或非字符串`);
+      } else checkBadText(`${where} note`, m.note, id);
     }
   });
 
   if (doc?.originalText.trim()) {
     const docChars = normalize(doc.originalText);
     const chatChars = normalize(
-      messages.map((m) => `${typeof m?.scene === 'string' ? m.scene : ''}${typeof m?.original === 'string' ? m.original : ''}`).join(''),
+      messages.map((m) => (typeof m?.original === 'string' ? m.original : '')).join(''),
     );
     const { length, unmatchedB } = lcs(chatChars, docChars);
     const coverage = docChars.length ? length / docChars.length : 0;
