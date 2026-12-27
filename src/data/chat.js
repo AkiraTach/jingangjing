@@ -400,12 +400,12 @@ export const chapters = [
       {
         "speaker": "buddha",
         "original": "于意云何？如来昔在然灯佛所，于法有所得不？",
-        "translation": "须菩提！你认为以前我在与然灯佛会晤时，从他那儿有没有得法呢？"
+        "translation": "你认为以前我在然灯佛处，于法有所得吗？"
       },
       {
         "speaker": "subhuti",
         "original": "世尊！如来在然灯佛所，于法实无所得。",
-        "translation": "世尊！您在与然灯佛会晤时，是自修自悟，于法实无所得。"
+        "translation": "世尊！您在然灯佛处，于法实在无所得。"
       },
       {
         "speaker": "buddha",
@@ -1009,7 +1009,7 @@ export const chapters = [
       {
         "speaker": "buddha",
         "original": "须菩提！于意云何？如一恒河中所有沙，有如是等恒河，是诸恒河所有沙数佛世界，如是宁为多不？",
-        "translation": "须菩提！譬如一恒河中所有的沙，有如是等恒河，这些恒河所有的沙数佛世界，这样难道不多吗？"
+        "translation": "须菩提！你认为：像一恒河中所有沙那么多条恒河，这些恒河中所有沙数那么多佛世界，这样难道不多吗？"
       },
       {
         "speaker": "subhuti",
@@ -1300,7 +1300,7 @@ export const chapters = [
       {
         "speaker": "buddha",
         "original": "须菩提！汝若作是念：『发阿耨多罗三藐三菩提者，说诸法断灭相。』莫作是念。",
-        "translation": "须菩提！你若作这样的念头：发阿耨多罗三藐三菩提心的人，说诸法是断灭相。不要作这样的念头。"
+        "translation": "须菩提！你若作这样的念头：发阿耨多罗三藐三菩提的人，说诸法是断灭相。不要作这样的念头。"
       },
       {
         "speaker": "buddha",
@@ -1440,7 +1440,7 @@ export const chapters = [
       {
         "speaker": "buddha",
         "original": "须菩提！若有人以满无量阿僧祇世界七宝持用布施，",
-        "translation": "须菩提！若有人以充满了无穷世界的七宝来行布施。"
+        "translation": "须菩提！若有人以充满了无量阿僧祇世界的七宝来行布施。"
       },
       {
         "speaker": "buddha",
